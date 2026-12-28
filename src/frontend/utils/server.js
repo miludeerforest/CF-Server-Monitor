@@ -3,14 +3,16 @@ export function isDisabledProbeMetric(value) {
 }
 
 export const BILLING_CYCLES = Object.freeze([
-  { value: 'month', months: 1, labelZh: '月', labelEn: 'Monthly', shortLabelZh: '月', shortLabelEn: 'M', labelEs: 'Mensual', shortLabelEs: 'mes' },
-  { value: 'quarter', months: 3, labelZh: '季', labelEn: 'Quarterly', shortLabelZh: '季', shortLabelEn: 'Q', labelEs: 'Trimestral', shortLabelEs: 'trim' },
-  { value: 'half_year', months: 6, labelZh: '半年', labelEn: 'Half-yearly', shortLabelZh: '半年', shortLabelEn: 'HY', labelEs: 'Semestral', shortLabelEs: 'sem' },
-  { value: 'year', months: 12, labelZh: '年', labelEn: 'Yearly', shortLabelZh: '年', shortLabelEn: 'Y', labelEs: 'Anual', shortLabelEs: 'año' },
-  { value: 'two_years', months: 24, labelZh: '两年', labelEn: 'Two years', shortLabelZh: '2年', shortLabelEn: '2Y', labelEs: 'Dos años', shortLabelEs: '2 años' },
-  { value: 'three_years', months: 36, labelZh: '三年', labelEn: 'Three years', shortLabelZh: '3年', shortLabelEn: '3Y', labelEs: 'Tres años', shortLabelEs: '3 años' },
-  { value: 'four_years', months: 48, labelZh: '四年', labelEn: 'Four years', shortLabelZh: '4年', shortLabelEn: '4Y', labelEs: 'Cuatro años', shortLabelEs: '4 años' },
-  { value: 'five_years', months: 60, labelZh: '五年', labelEn: 'Five years', shortLabelZh: '5年', shortLabelEn: '5Y', labelEs: 'Cinco años', shortLabelEs: '5 años' }
+  { value: 'week', days: 7, labelZh: '周', labelEn: 'Weekly', shortLabelZh: '周', shortLabelEn: 'W', labelEs: 'Semanal', shortLabelEs: 'sem', labelZhTw: '週', shortLabelZhTw: '週' },
+  { value: 'month', months: 1, labelZh: '月', labelEn: 'Monthly', shortLabelZh: '月', shortLabelEn: 'M', labelEs: 'Mensual', shortLabelEs: 'mes', labelZhTw: '月', shortLabelZhTw: '月' },
+  { value: 'quarter', months: 3, labelZh: '季', labelEn: 'Quarterly', shortLabelZh: '季', shortLabelEn: 'Q', labelEs: 'Trimestral', shortLabelEs: 'trim', labelZhTw: '季', shortLabelZhTw: '季' },
+  { value: 'half_year', months: 6, labelZh: '半年', labelEn: 'Half-yearly', shortLabelZh: '半年', shortLabelEn: 'HY', labelEs: 'Semestral', shortLabelEs: 'sem', labelZhTw: '半年', shortLabelZhTw: '半年' },
+  { value: 'year', months: 12, labelZh: '年', labelEn: 'Yearly', shortLabelZh: '年', shortLabelEn: 'Y', labelEs: 'Anual', shortLabelEs: 'año', labelZhTw: '年', shortLabelZhTw: '年' },
+  { value: 'two_years', months: 24, labelZh: '两年', labelEn: 'Two years', shortLabelZh: '2年', shortLabelEn: '2Y', labelEs: 'Dos años', shortLabelEs: '2 años', labelZhTw: '兩年', shortLabelZhTw: '2年' },
+  { value: 'three_years', months: 36, labelZh: '三年', labelEn: 'Three years', shortLabelZh: '3年', shortLabelEn: '3Y', labelEs: 'Tres años', shortLabelEs: '3 años', labelZhTw: '三年', shortLabelZhTw: '3年' },
+  { value: 'four_years', months: 48, labelZh: '四年', labelEn: 'Four years', shortLabelZh: '4年', shortLabelEn: '4Y', labelEs: 'Cuatro años', shortLabelEs: '4 años', labelZhTw: '四年', shortLabelZhTw: '4年' },
+  { value: 'five_years', months: 60, labelZh: '五年', labelEn: 'Five years', shortLabelZh: '5年', shortLabelEn: '5Y', labelEs: 'Cinco años', shortLabelEs: '5 años', labelZhTw: '五年', shortLabelZhTw: '5年' },
+  { value: 'thirty_days', days: 30, labelZh: '30天', labelEn: '30 days', shortLabelZh: '30天', shortLabelEn: '30D', labelEs: '30 días', shortLabelEs: '30d', labelZhTw: '30天', shortLabelZhTw: '30天' }
 ]);
 
 export const CURRENCY_OPTIONS = Object.freeze([
@@ -57,6 +59,20 @@ const CYCLE_ALIASES = new Map([
   ['monthly', 'month'],
   ['month', 'month'],
   ['mo', 'month'],
+  ['周', 'week'],
+  ['週', 'week'],
+  ['星期', 'week'],
+  ['week', 'week'],
+  ['weekly', 'week'],
+  ['wk', 'week'],
+  ['7天', 'week'],
+  ['7 days', 'week'],
+  ['30天', 'thirty_days'],
+  ['30日', 'thirty_days'],
+  ['thirty_days', 'thirty_days'],
+  ['30 days', 'thirty_days'],
+  ['30 day', 'thirty_days'],
+  ['30d', 'thirty_days'],
   ['季', 'quarter'],
   ['季度', 'quarter'],
   ['quarter', 'quarter'],
@@ -143,6 +159,8 @@ export function detectBillingCycle(value) {
   const raw = String(value || '').trim().toLowerCase();
   if (!raw) return '';
 
+  if (/30\s*(d|day|days)|30天|30日/i.test(raw)) return 'thirty_days';
+  if (/周|週|星期|week|weekly|wk\b|7\s*(d|day|days)|7天/i.test(raw)) return 'week';
   if (/五年|5\s*(y|yr|yrs|year|years)/i.test(raw)) return 'five_years';
   if (/四年|4\s*(y|yr|yrs|year|years)/i.test(raw)) return 'four_years';
   if (/三年|3\s*(y|yr|yrs|year|years)/i.test(raw)) return 'three_years';
@@ -167,7 +185,7 @@ export function normalizeBillingCycle(value) {
 
 export function getBillingCycleOption(value) {
   const normalized = normalizeBillingCycle(value);
-  return BILLING_CYCLES.find(item => item.value === normalized) || BILLING_CYCLES[0];
+  return BILLING_CYCLES.find(item => item.value === normalized) || BILLING_CYCLES.find(item => item.value === 'month');
 }
 
 export function isEnabledFlag(value) {
@@ -210,7 +228,13 @@ function addBillingCycleToDate(dateString, billingCycle) {
   const parsed = parseDateOnly(dateString);
   if (!parsed) return String(dateString || '').trim();
 
-  const monthsToAdd = getBillingCycleOption(billingCycle).months;
+  const option = getBillingCycleOption(billingCycle);
+  if (option.days) {
+    const date = new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day + option.days));
+    return toDateString(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+  }
+
+  const monthsToAdd = option.months;
   const zeroBasedMonth = parsed.month - 1 + monthsToAdd;
   const year = parsed.year + Math.floor(zeroBasedMonth / 12);
   const month = ((zeroBasedMonth % 12) + 12) % 12 + 1;
@@ -235,7 +259,7 @@ export function renewExpireDateIfNeeded(expireDate, billingCycle, autoRenewal, n
   let renewed = false;
   let guard = 0;
 
-  while (nextDate <= renewalDate && guard < 1200) {
+  while (nextDate <= renewalDate && guard < 10000) {
     nextDate = addBillingCycleToDate(nextDate, billingCycle);
     renewed = true;
     guard++;
@@ -244,13 +268,13 @@ export function renewExpireDateIfNeeded(expireDate, billingCycle, autoRenewal, n
   return { expire_date: nextDate, renewed };
 }
 
-const OPTION_FIELD_LANGUAGE_SUFFIX = Object.freeze({ zh: 'Zh', en: 'En', es: 'Es' });
+const OPTION_FIELD_LANGUAGE_SUFFIX = Object.freeze({ zh: 'Zh', 'zh-TW': 'ZhTw', en: 'En', es: 'Es' });
 
 export function getLocalizedOptionField(option, field, lang) {
   return option?.[`${field}${OPTION_FIELD_LANGUAGE_SUFFIX[lang] || 'En'}`] ?? option?.[`${field}En`] ?? '';
 }
 
-const FREE_PRICE_LABELS = Object.freeze({ zh: '免费', en: 'Free', es: 'Gratis' });
+const FREE_PRICE_LABELS = Object.freeze({ zh: '免费', 'zh-TW': '免費', en: 'Free', es: 'Gratis' });
 
 export function formatBillingPrice(server, lang = 'zh') {
   const price = normalizePrice(server?.price);
